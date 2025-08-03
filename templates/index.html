@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Electricity Cost Prediction</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Electricity Cost Predictor</h1>
+        <form method="POST">
+            <input type="number" step="any" name="site_area" placeholder="Site Area (sq. meters)" required>
+            <input type="number" step="any" name="water_consumption" placeholder="Water Consumption (litres)" required>
+            <input type="number" step="any" name="recycling_rate" placeholder="Recycling Rate (%)" required>
+            <input type="number" step="any" name="utilisation_rate" placeholder="Utilisation Rate (%)" required>
+            <input type="number" step="any" name="air_quality_index" placeholder="Air Quality Index" required>
+            <input type="number" step="any" name="issue_resolution_time" placeholder="Issue Resolution Time (hrs)" required>
+            <input type="number" step="any" name="resident_count" placeholder="Resident Count" required>
+            <input type="number" step="any" name="structure_type_encoded" placeholder="Structure Type Encoded" required>
+            <button type="submit">Predict</button>
+        </form>
+
+        {% if prediction is not none %}
+            <div class="result">Predicted Electricity Cost: ₹{{ prediction }}</div>
+        {% endif %}
+
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+    </div>
+</body>
+</html>
